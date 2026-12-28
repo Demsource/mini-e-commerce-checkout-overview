@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, loadEnv } from 'vite';
+import { loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => {
   // The backend port lives in the shared .env file at the project root.
@@ -14,6 +15,10 @@ export default defineConfig(({ mode }) => {
       proxy: {
         '/api': `http://localhost:${env.PORT || 3000}`,
       },
+    },
+    test: {
+      environment: 'jsdom',
+      setupFiles: './tests/setup.js',
     },
   };
 });

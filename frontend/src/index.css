@@ -1,1 +1,48 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-paper: #f5f6f4;
+  --color-ink: #16181d;
+  --color-muted: #5d626c;
+  --color-line: #dcdfdb;
+  --color-accent: #2f3cff;
+  --color-danger: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-line disabled:text-muted;
+  }
+
+  /* Torn paper edge at the bottom of the order receipt */
+  .receipt-edge {
+    height: 10px;
+    background: conic-gradient(from -45deg at bottom, #fff 90deg, transparent 0) 50% / 20px 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

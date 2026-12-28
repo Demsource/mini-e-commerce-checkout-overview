@@ -1,20 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router';
+import Header from './components/Header.jsx';
+import Message from './components/Message.jsx';
+import CartPage from './pages/CartPage.jsx';
+import CatalogPage from './pages/CatalogPage.jsx';
+import OrderPage from './pages/OrderPage.jsx';
+import { ShopProvider } from './ShopContext.jsx';
 
-// Temporary page that proves the frontend can reach the backend.
 export default function App() {
-  const [apiStatus, setApiStatus] = useState('checking...');
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('API error'))))
-      .then((data) => setApiStatus(data.status))
-      .catch(() => setApiStatus('unreachable'));
-  }, []);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
-    <main className="mx-auto max-w-5xl p-8">
-      <h1 className="text-3xl font-bold">Mini Shop</h1>
-      <p className="mt-2 text-gray-600">API: {apiStatus}</p>
-    </main>
+    <ShopProvider>
+      <Header />
+      <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <Routes>
+          <Route index element={<CatalogPage />} />
+          <Route path="cart" element={<CartPage />} />
+          <Route path="orders/:id" element={<OrderPage />} />
+          <Route path="*" element={<Message title="Page not found" linkToShop />} />
+        </Routes>
+      </main>
+    </ShopProvider>
   );
 }
